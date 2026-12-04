@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://bbdgkgdnynyo1"]
 
-[ext_resource type="Texture2D" uid="uid://boeroxhch2bxx" path="res://Assets/Sprites-primerprueba/1 Pink_Monster/Pink_Monster.png" id="1_4e5bt"]
+[ext_resource type="Texture2D" uid="uid://boeroxhch2bxx" path="res://Assets/Sprites-primerprueba/1 Pink_Monster/Pink_Monster.png" id="1_ksl8w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ij6vw"]
 size = Vector2(17, 28)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=345238958]
+[node name="Personaje" type="CharacterBody2D" unique_id=345238958]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=390755065]
 scale = Vector2(0.9999999, 0.9999999)
-texture = ExtResource("1_4e5bt")
+texture = ExtResource("1_ksl8w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669191470]
 position = Vector2(-0.5, 2)
