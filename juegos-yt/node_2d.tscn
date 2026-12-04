@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://ck1cjickn7ctd"]
-
-[node name="Node2D" type="Node2D" unique_id=2098590014]
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1867286256]
