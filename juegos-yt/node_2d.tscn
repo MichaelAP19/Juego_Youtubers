@@ -1,9 +1,5 @@
 [gd_scene format=3 uid="uid://ck1cjickn7ctd"]
 
-[node name="Node2D" type="Node2D" unique_id=185877672]
+[node name="Node2D" type="Node2D" unique_id=2098590014]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1994263634]
-
-[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1732189229]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1803587213]
+[node name="GridMap" type="GridMap" parent="." unique_id=957815062]
