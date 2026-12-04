@@ -5,3 +5,5 @@
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1994263634]
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1732189229]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1803587213]
