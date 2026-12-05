@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/owlet_monster.tscn" id="9_owlet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
-size = Vector2(4000, 20)
+size = Vector2(1148, 67)
 
 [node name="escenario" type="Node2D" unique_id=1704637350]
 
@@ -53,15 +53,21 @@ scale = Vector2(0.598611, 0.5986111)
 texture = ExtResource("7_s0n8t")
 
 [node name="Personaje" parent="." unique_id=345238958 instance=ExtResource("8_ll1mw")]
-position = Vector2(576, 435)
+position = Vector2(326, 486)
 scale = Vector2(5, 5)
 
-[node name="OwletMonster" parent="." instance=ExtResource("9_owlet")]
-position = Vector2(850, 435)
+[node name="OwletMonster" parent="." unique_id=1197854899 instance=ExtResource("9_owlet")]
+position = Vector2(826, 484.00003)
 scale = Vector2(5, 5)
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1100400002]
 position = Vector2(576, 530)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1100400003]
+position = Vector2(0, 79.5)
 shape = SubResource("RectangleShape2D_floor")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1856740496]
+position = Vector2(573, 324)
+scale = Vector2(1.2946041, 1.2946041)
+zoom = Vector2(0.56, 0.56)
