@@ -9,43 +9,54 @@
 [ext_resource type="Texture2D" uid="uid://bqoaoljeisy4i" path="res://Assets/Escenario/PNG/City1/Bright/wheels&hydrant.png" id="7_s0n8t"]
 [ext_resource type="PackedScene" uid="uid://bbdgkgdnynyo1" path="res://Scenes/personaje.tscn" id="8_ll1mw"]
 
-[node name="escenario" type="Parallax2D" unique_id=1704637350]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(4000, 20)
 
-[node name="Sky" type="Sprite2D" parent="." unique_id=2011672818]
+[node name="escenario" type="Node2D" unique_id=1704637350]
+
+[node name="Fondo" type="Parallax2D" parent="." unique_id=1100400001]
+
+[node name="Sky" type="Sprite2D" parent="Fondo" unique_id=2011672818]
 position = Vector2(577.3334, 323.875)
 scale = Vector2(0.59837973, 0.5983797)
 texture = ExtResource("1_ochmv")
 
-[node name="Buildings" type="Sprite2D" parent="." unique_id=2110701077]
+[node name="Buildings" type="Sprite2D" parent="Fondo" unique_id=2110701077]
 position = Vector2(578.1111, 325)
 scale = Vector2(0.5980324, 0.5918981)
 texture = ExtResource("2_ll1mw")
 
-[node name="Wall2" type="Sprite2D" parent="." unique_id=1094185420]
+[node name="Wall2" type="Sprite2D" parent="Fondo" unique_id=1094185420]
 position = Vector2(573.44446, 322.75003)
 scale = Vector2(0.5949074, 0.59490746)
 texture = ExtResource("3_t6usq")
 
-[node name="Wall1" type="Sprite2D" parent="." unique_id=1684239679]
+[node name="Wall1" type="Sprite2D" parent="Fondo" unique_id=1684239679]
 position = Vector2(577.05554, 325)
 scale = Vector2(0.5978588, 0.59444445)
 texture = ExtResource("4_mo6yd")
 
-[node name="Road&Border" type="Sprite2D" parent="." unique_id=1309534458]
+[node name="Road&Border" type="Sprite2D" parent="Fondo" unique_id=1309534458]
 position = Vector2(576.5, 324.375)
 scale = Vector2(0.59947914, 0.59375006)
 texture = ExtResource("5_fpqnw")
 
-[node name="Boxes&Container" type="Sprite2D" parent="." unique_id=91841486]
+[node name="Boxes&Container" type="Sprite2D" parent="Fondo" unique_id=91841486]
 position = Vector2(576.49994, 325)
 scale = Vector2(0.59739584, 0.59259254)
 texture = ExtResource("6_vvrma")
 
-[node name="Wheels&Hydrant" type="Sprite2D" parent="." unique_id=278969288]
+[node name="Wheels&Hydrant" type="Sprite2D" parent="Fondo" unique_id=278969288]
 position = Vector2(578, 325.75)
 scale = Vector2(0.598611, 0.5986111)
 texture = ExtResource("7_s0n8t")
 
 [node name="Personaje" parent="." unique_id=345238958 instance=ExtResource("8_ll1mw")]
-position = Vector2(132, 513)
+position = Vector2(576, 435)
 scale = Vector2(5, 5)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1100400002]
+position = Vector2(576, 530)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1100400003]
+shape = SubResource("RectangleShape2D_floor")

@@ -1,19 +1,31 @@
 [gd_scene format=3 uid="uid://bbdgkgdnynyo1"]
 
-[ext_resource type="Texture2D" uid="uid://boeroxhch2bxx" path="res://Assets/Sprites-primerprueba/1 Pink_Monster/Pink_Monster.png" id="1_ksl8w"]
+[ext_resource type="SpriteFrames" path="res://Assets/Sprites-primerprueba/1 Pink_Monster/pink_monster_frames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://Scripts/personaje.gd" id="2_script"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ll1mw"]
 radius = 9.0
 
 [node name="Personaje" type="CharacterBody2D" unique_id=345238958]
+script = ExtResource("2_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=390755065]
-scale = Vector2(0.9999999, 0.9999999)
-texture = ExtResource("1_ksl8w")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=390755065]
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669191470]
 position = Vector2(-1, 2)
 shape = SubResource("CapsuleShape2D_ll1mw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=927885832]
-zoom = Vector2(3.5, 3.5)
+anchor_mode = 0
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+zoom = Vector2(1, 1)
+position_smoothing_enabled = true
+position_smoothing_speed = 5.0
+limit_smoothed = true
+enabled = true
