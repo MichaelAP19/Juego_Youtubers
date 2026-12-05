@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const ROCK_PROJECTILE := preload("res://Scenes/rock_projectile.tscn")
+
 @export var walk_speed: float = 180.0
 @export var run_speed: float = 260.0
 @export var jump_velocity: float = -420.0
@@ -8,8 +10,12 @@ extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
+@onready var sfx_attack: AudioStreamPlayer = $SfxAttack
+@onready var sfx_throw: AudioStreamPlayer = $SfxThrow
+@onready var sfx_hurt: AudioStreamPlayer = $SfxHurt
 
 var health: int
+var _selected_character_id: String = "pink_monster"
 var _jump_was_pressed := false
 var _facing := 1.0
 var _action := ""
@@ -26,7 +32,10 @@ var _game_over_layer: CanvasLayer
 func _ready() -> void:
 	add_to_group("player")
 	health = max_health
-	_build_frames("Pink_Monster")
+	_selected_character_id = GameManager.selected_character
+	var character_folder := "1 Pink_Monster" if _selected_character_id == "pink_monster" else "3 Dude_Monster"
+	var character_prefix := "Pink_Monster" if _selected_character_id == "pink_monster" else "Dude_Monster"
+	_build_frames(character_folder, character_prefix)
 	_build_attack_area()
 	_build_hud()
 	_update_hud()
@@ -62,11 +71,13 @@ func _physics_process(delta: float) -> void:
 	if _action == "" and _hurt_lock <= 0.0:
 		if Input.is_physical_key_pressed(KEY_J) or Input.is_physical_key_pressed(KEY_Z):
 			_start_action("attack", 0.38, "attack")
+			_play_sfx(sfx_attack)
 		elif Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
 			if is_on_floor():
 				_start_action("slide", 0.42, "slide")
 		elif Input.is_physical_key_pressed(KEY_X):
 			_start_action("throw", 0.42, "throw")
+			_throw_rock()
 	_update_animation(direction)
 	move_and_slide()
 	global_position.x = clampf(global_position.x, 80.0, 1072.0)
@@ -76,6 +87,7 @@ func take_damage(amount: int = 1) -> void:
 	if _dead or _invulnerability > 0.0:
 		return
 	health = maxi(0, health - amount)
+	_play_sfx(sfx_hurt)
 	_update_hud()
 	_invulnerability = 0.75
 	_action = ""
@@ -104,6 +116,20 @@ func _start_action(action: String, duration: float, animation: String) -> void:
 	sprite.play(animation)
 
 
+func _throw_rock() -> void:
+	var projectile := ROCK_PROJECTILE.instantiate() as Area2D
+	var level := get_tree().current_scene
+	level.add_child(projectile)
+	projectile.global_position = global_position + Vector2(_facing * 72.0, -18.0)
+	projectile.call("configure", _facing, _selected_character_id)
+	_play_sfx(sfx_throw)
+
+
+func _play_sfx(sfx: AudioStreamPlayer) -> void:
+	if sfx.stream != null:
+		sfx.play()
+
+
 func _end_action() -> void:
 	if _action == "slide":
 		body_shape.scale.y = 1.0
@@ -128,7 +154,7 @@ func _build_attack_area() -> void:
 
 func _on_attack_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies") and body.has_method("take_damage"):
-		body.take_damage(1)
+		body.take_damage(10)
 
 
 func _build_hud() -> void:
@@ -145,7 +171,7 @@ func _build_hud() -> void:
 	content.add_theme_constant_override("separation", 4)
 	margin.add_child(content)
 	var label := Label.new()
-	label.text = "PINK MONSTER"
+	label.text = GameManager.CHARACTER_NAMES.get(_selected_character_id, "Pinky Monster").to_upper()
 	label.add_theme_font_size_override("font_size", 14)
 	content.add_child(label)
 	_health_bar = ProgressBar.new()
@@ -195,8 +221,8 @@ func _show_game_over() -> void:
 	retry.grab_focus()
 
 
-func _build_frames(prefix: String) -> void:
-	var folder := "res://Assets/Sprites-primerprueba/1 Pink_Monster/"
+func _build_frames(character_folder: String, prefix: String) -> void:
+	var folder := "res://Assets/Sprites-primerprueba/" + character_folder + "/"
 	var definitions := {
 		"idle": ["Idle_4", 4, 8.0, true], "walk": ["Walk_6", 6, 10.0, true],
 		"run": ["Run_6", 6, 12.0, true], "jump": ["Jump_8", 8, 12.0, false],

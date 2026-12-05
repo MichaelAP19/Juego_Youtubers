@@ -17,3 +17,5 @@ texture_filter = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 2)
 shape = SubResource("Capsule_enemy")
+
+[node name="SfxHurt" type="AudioStreamPlayer" parent="."]

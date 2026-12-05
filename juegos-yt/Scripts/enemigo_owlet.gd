@@ -1,11 +1,12 @@
 extends CharacterBody2D
 
-@export var max_health: int = 3
+@export var max_health: int = 150
 @export var move_speed: float = 95.0
 @export var gravity: float = 980.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
+@onready var sfx_hurt: AudioStreamPlayer = $SfxHurt
 
 var health: int
 var target: CharacterBody2D
@@ -15,6 +16,7 @@ var _hurt_time := 0.0
 var _attack_area: Area2D
 var _health_bar: ProgressBar
 var _dead := false
+var _victory_reported := false
 
 
 func _ready() -> void:
@@ -23,6 +25,7 @@ func _ready() -> void:
 	_build_frames()
 	_build_sensors()
 	_build_health_bar()
+	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("idle")
 
 
@@ -67,6 +70,7 @@ func take_damage(amount: int = 1) -> void:
 		return
 	health = maxi(0, health - amount)
 	_health_bar.value = health
+	_play_sfx(sfx_hurt)
 	if health <= 0:
 		_dead = true
 		velocity = Vector2.ZERO
@@ -75,11 +79,23 @@ func take_damage(amount: int = 1) -> void:
 		_health_bar.hide()
 		set_collision_layer_value(1, false)
 		set_collision_mask_value(1, false)
-		get_tree().create_timer(0.85).timeout.connect(queue_free)
 	else:
 		_hurt_time = 0.35
 		_attack_area.monitoring = false
 		_play("hurt")
+
+
+func _on_animation_finished() -> void:
+	if _dead and not _victory_reported and sprite.animation == "death":
+		_victory_reported = true
+		var level := get_tree().current_scene
+		if level and level.has_method("show_victory"):
+			level.show_victory()
+
+
+func _play_sfx(sfx: AudioStreamPlayer) -> void:
+	if sfx.stream != null:
+		sfx.play()
 
 
 func _build_sensors() -> void:
