@@ -18,3 +18,9 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=669191470]
 position = Vector2(-1, 2)
 shape = SubResource("CapsuleShape2D_ll1mw")
+
+[node name="SfxAttack" type="AudioStreamPlayer" parent="."]
+
+[node name="SfxThrow" type="AudioStreamPlayer" parent="."]
+
+[node name="SfxHurt" type="AudioStreamPlayer" parent="."]

@@ -9,11 +9,13 @@
 [ext_resource type="Texture2D" uid="uid://bqoaoljeisy4i" path="res://Assets/Escenario/PNG/City1/Bright/wheels&hydrant.png" id="7_s0n8t"]
 [ext_resource type="PackedScene" uid="uid://bbdgkgdnynyo1" path="res://Scenes/personaje.tscn" id="8_ll1mw"]
 [ext_resource type="PackedScene" path="res://Scenes/owlet_monster.tscn" id="9_owlet"]
+[ext_resource type="Script" uid="uid://jxrhhh7v02vo" path="res://Scripts/escenario.gd" id="10_scenario_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1148, 67)
 
 [node name="escenario" type="Node2D" unique_id=1704637350]
+script = ExtResource("10_scenario_script")
 
 [node name="Fondo" type="Parallax2D" parent="." unique_id=1100400001]
 
@@ -71,3 +73,5 @@ shape = SubResource("RectangleShape2D_floor")
 position = Vector2(573, 324)
 scale = Vector2(1.2946041, 1.2946041)
 zoom = Vector2(0.56, 0.56)
+
+[node name="SfxVictory" type="AudioStreamPlayer" parent="."]
