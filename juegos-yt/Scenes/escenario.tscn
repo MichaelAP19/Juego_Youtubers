@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bdwgrlyts0d35" path="res://Assets/Escenario/PNG/City1/Bright/boxes&container.png" id="6_vvrma"]
 [ext_resource type="Texture2D" uid="uid://bqoaoljeisy4i" path="res://Assets/Escenario/PNG/City1/Bright/wheels&hydrant.png" id="7_s0n8t"]
 [ext_resource type="PackedScene" uid="uid://bbdgkgdnynyo1" path="res://Scenes/personaje.tscn" id="8_ll1mw"]
+[ext_resource type="PackedScene" path="res://Scenes/owlet_monster.tscn" id="9_owlet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(4000, 20)
@@ -53,6 +54,10 @@ texture = ExtResource("7_s0n8t")
 
 [node name="Personaje" parent="." unique_id=345238958 instance=ExtResource("8_ll1mw")]
 position = Vector2(576, 435)
+scale = Vector2(5, 5)
+
+[node name="OwletMonster" parent="." instance=ExtResource("9_owlet")]
+position = Vector2(850, 435)
 scale = Vector2(5, 5)
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1100400002]

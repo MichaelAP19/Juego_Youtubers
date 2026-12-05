@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/enemigo_owlet.gd" id="1_enemy"]
+
+[sub_resource type="CapsuleShape2D" id="Capsule_enemy"]
+radius = 9.0
+height = 30.0
+
+[node name="OwletMonster" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_enemy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("Capsule_enemy")
