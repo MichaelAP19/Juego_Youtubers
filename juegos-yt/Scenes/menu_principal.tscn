@@ -1,0 +1,87 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/menu_principal.gd" id="1_menu"]
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="MainButtons" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="MainButtons"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Iniciar" type="Button" parent="MainButtons/Buttons"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+text = "Iniciar"
+
+[node name="Ajustes" type="Button" parent="MainButtons/Buttons"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+text = "Ajustes"
+
+[node name="Salir" type="Button" parent="MainButtons/Buttons"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+text = "Salir"
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -130.0
+offset_right = 200.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsContent" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="SettingsPanel/SettingsContent"]
+layout_mode = 2
+text = "Ajustes"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="SettingsPanel/SettingsContent"]
+layout_mode = 2
+text = "Volumen"
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsPanel/SettingsContent"]
+custom_minimum_size = Vector2(320, 32)
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Volver" type="Button" parent="SettingsPanel/SettingsContent"]
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+text = "Volver"
+size_flags_horizontal = 4
+
+[connection signal="pressed" from="MainButtons/Buttons/Iniciar" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MainButtons/Buttons/Ajustes" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MainButtons/Buttons/Salir" to="." method="_on_quit_pressed"]
+[connection signal="value_changed" from="SettingsPanel/SettingsContent/VolumeSlider" to="." method="_on_volume_changed"]
+[connection signal="pressed" from="SettingsPanel/SettingsContent/Volver" to="." method="_on_back_pressed"]
