@@ -13,6 +13,8 @@ const ROCK_PROJECTILE := preload("res://Scenes/rock_projectile.tscn")
 @onready var sfx_attack: AudioStreamPlayer = $SfxAttack
 @onready var sfx_throw: AudioStreamPlayer = $SfxThrow
 @onready var sfx_hurt: AudioStreamPlayer = $SfxHurt
+@onready var _character_label: Label = $PlayerHUD/HUDContainer/Content/CharacterName
+@onready var _health_bar: ProgressBar = $PlayerHUD/HUDContainer/Content/HealthBar
 
 var health: int
 var _selected_character_id: String = "pink_monster"
@@ -25,8 +27,14 @@ var _invulnerability := 0.0
 var _dead := false
 var _attack_area: Area2D
 var _attack_shape: CollisionShape2D
-var _health_bar: ProgressBar
-var _game_over_layer: CanvasLayer
+var _touch_left := false
+var _touch_right := false
+var _touch_run := false
+var _touch_jump := false
+var _touch_jump_queued := false
+var _touch_attack := false
+var _touch_throw := false
+var _touch_slide := false
 
 
 func _ready() -> void:
@@ -37,7 +45,8 @@ func _ready() -> void:
 	var character_prefix := "Pink_Monster" if _selected_character_id == "pink_monster" else "Dude_Monster"
 	_build_frames(character_folder, character_prefix)
 	_build_attack_area()
-	_build_hud()
+	_character_label.text = GameManager.CHARACTER_NAMES.get(_selected_character_id, "Pinky Monster").to_upper()
+	_connect_touch_controls()
 	_update_hud()
 	sprite.play("idle")
 
@@ -59,23 +68,26 @@ func _physics_process(delta: float) -> void:
 	if _action == "slide":
 		velocity.x = _facing * 520.0
 		body_shape.scale.y = 0.65
-	elif _action == "attack" or _hurt_lock > 0.0:
+	elif _action == "attack":
+		velocity.x = direction * walk_speed * 0.65
+	elif _hurt_lock > 0.0:
 		velocity.x = move_toward(velocity.x, 0.0, 1200.0 * delta)
 	else:
-		if is_on_floor() and _jump_pressed() and not _jump_was_pressed:
+		if is_on_floor() and _jump_pressed() and (not _jump_was_pressed or _touch_jump_queued):
 			velocity.y = jump_velocity
+			_touch_jump_queued = false
 		velocity.x = direction * (run_speed if _run_pressed() else walk_speed)
-	_jump_was_pressed = _jump_pressed()
+	_jump_was_pressed = _jump_held_pressed()
 	if _action_time <= 0.0 and _action != "":
 		_end_action()
 	if _action == "" and _hurt_lock <= 0.0:
-		if Input.is_physical_key_pressed(KEY_J) or Input.is_physical_key_pressed(KEY_Z):
-			_start_action("attack", 0.38, "attack")
+		if Input.is_physical_key_pressed(KEY_J) or Input.is_physical_key_pressed(KEY_Z) or _touch_attack:
+			_start_action("attack", 0.38, "walk_attack" if direction != 0.0 else "attack")
 			_play_sfx(sfx_attack)
-		elif Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
+		elif Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN) or _touch_slide:
 			if is_on_floor():
 				_start_action("slide", 0.42, "slide")
-		elif Input.is_physical_key_pressed(KEY_X):
+		elif Input.is_physical_key_pressed(KEY_X) or _touch_throw:
 			_start_action("throw", 0.42, "throw")
 			_throw_rock()
 	_update_animation(direction)
@@ -157,41 +169,24 @@ func _on_attack_body_entered(body: Node2D) -> void:
 		body.take_damage(10)
 
 
-func _build_hud() -> void:
-	var layer := CanvasLayer.new()
-	layer.name = "PlayerHUD"
-	add_child(layer)
-	var margin := MarginContainer.new()
-	margin.name = "HUDContainer"
-	margin.position = Vector2(12, 12)
-	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 0)
-	layer.add_child(margin)
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 4)
-	margin.add_child(content)
-	var label := Label.new()
-	label.text = GameManager.CHARACTER_NAMES.get(_selected_character_id, "Pinky Monster").to_upper()
-	label.add_theme_font_size_override("font_size", 14)
-	content.add_child(label)
-	_health_bar = ProgressBar.new()
-	_health_bar.custom_minimum_size = Vector2(168, 16)
-	_health_bar.size = Vector2(168, 16)
-	_health_bar.show_percentage = false
-	var bar_background := StyleBoxFlat.new()
-	bar_background.bg_color = Color("202631")
-	bar_background.set_corner_radius_all(3)
-	_health_bar.add_theme_stylebox_override("background", bar_background)
-	var bar_fill := StyleBoxFlat.new()
-	bar_fill.bg_color = Color("48d16c")
-	bar_fill.set_corner_radius_all(3)
-	_health_bar.add_theme_stylebox_override("fill", bar_fill)
-	content.add_child(_health_bar)
-	var controls := Label.new()
-	controls.text = "A/D mover  Shift correr  Space saltar  J atacar  S deslizar  X lanzar"
-	controls.visible = false
-	content.add_child(controls)
-	_game_over_layer = layer
+func _connect_touch_controls() -> void:
+	var touch_controls := get_node_or_null("TouchControls")
+	if touch_controls:
+		touch_controls.connect("control_changed", _on_touch_control_changed)
+
+
+func _on_touch_control_changed(control: StringName, pressed: bool) -> void:
+	match control:
+		&"left": _touch_left = pressed
+		&"right": _touch_right = pressed
+		&"run": _touch_run = pressed
+		&"jump":
+			_touch_jump = pressed
+			if pressed:
+				_touch_jump_queued = true
+		&"attack": _touch_attack = pressed
+		&"throw": _touch_throw = pressed
+		&"slide": _touch_slide = pressed
 
 
 func _update_hud() -> void:
@@ -201,24 +196,7 @@ func _update_hud() -> void:
 
 
 func _show_game_over() -> void:
-	var panel := PanelContainer.new()
-	panel.name = "GameOverPanel"
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-170, -85)
-	panel.custom_minimum_size = Vector2(340, 170)
-	_game_over_layer.add_child(panel)
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 14)
-	panel.add_child(content)
-	var title := Label.new()
-	title.text = "GAME OVER"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	content.add_child(title)
-	var retry := Button.new()
-	retry.text = "Reintentar"
-	retry.pressed.connect(func(): get_tree().reload_current_scene())
-	content.add_child(retry)
-	retry.grab_focus()
+	$GameOver.visible = true
 
 
 func _build_frames(character_folder: String, prefix: String) -> void:
@@ -248,17 +226,21 @@ func _build_frames(character_folder: String, prefix: String) -> void:
 
 
 func _horizontal_input() -> float:
-	var right := Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)
-	var left := Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)
+	var right := Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT) or _touch_right
+	var left := Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT) or _touch_left
 	return (1.0 if right else 0.0) - (1.0 if left else 0.0)
 
 
 func _jump_pressed() -> bool:
-	return Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP) or Input.is_physical_key_pressed(KEY_SPACE)
+	return _jump_held_pressed() or _touch_jump_queued
+
+
+func _jump_held_pressed() -> bool:
+	return Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP) or Input.is_physical_key_pressed(KEY_SPACE) or _touch_jump
 
 
 func _run_pressed() -> bool:
-	return Input.is_physical_key_pressed(KEY_SHIFT)
+	return Input.is_physical_key_pressed(KEY_SHIFT) or _touch_run
 
 
 func _update_animation(direction: float) -> void:

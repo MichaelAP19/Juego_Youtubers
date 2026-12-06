@@ -1,10 +1,26 @@
-[gd_scene format=3 uid="uid://bbdgkgdnynyo1"]
+[gd_scene load_steps=8 format=3 uid="uid://bbdgkgdnynyo1"]
 
 [ext_resource type="SpriteFrames" uid="uid://ba8w3d4f5k2s3" path="res://Assets/Sprites-primerprueba/1 Pink_Monster/pink_monster_frames.tres" id="1_frames"]
 [ext_resource type="Script" uid="uid://dymeips3ki5pq" path="res://Scripts/personaje.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://Scenes/TouchControls.tscn" id="3_touch_controls"]
+[ext_resource type="PackedScene" path="res://Scenes/GameOver.tscn" id="4_game_over"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ll1mw"]
 radius = 9.0
+
+[sub_resource type="StyleBoxFlat" id="HealthBarBackground"]
+bg_color = Color(0.125, 0.149, 0.192, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="HealthBarFill"]
+bg_color = Color(0.282, 0.82, 0.424, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="Personaje" type="CharacterBody2D" unique_id=345238958]
 script = ExtResource("2_script")
@@ -24,3 +40,33 @@ shape = SubResource("CapsuleShape2D_ll1mw")
 [node name="SfxThrow" type="AudioStreamPlayer" parent="."]
 
 [node name="SfxHurt" type="AudioStreamPlayer" parent="."]
+
+[node name="PlayerHUD" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="HUDContainer" type="MarginContainer" parent="PlayerHUD"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 190.0
+offset_bottom = 70.0
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Content" type="VBoxContainer" parent="PlayerHUD/HUDContainer"]
+theme_override_constants/separation = 4
+
+[node name="CharacterName" type="Label" parent="PlayerHUD/HUDContainer/Content"]
+theme_override_font_sizes/font_size = 14
+text = "PINKY MONSTER"
+
+[node name="HealthBar" type="ProgressBar" parent="PlayerHUD/HUDContainer/Content"]
+custom_minimum_size = Vector2(168, 16)
+show_percentage = false
+theme_override_styles/background = SubResource("HealthBarBackground")
+theme_override_styles/fill = SubResource("HealthBarFill")
+
+[node name="TouchControls" parent="." instance=ExtResource("3_touch_controls")]
+
+[node name="GameOver" parent="." instance=ExtResource("4_game_over")]

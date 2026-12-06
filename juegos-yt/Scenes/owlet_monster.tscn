@@ -1,9 +1,23 @@
-[gd_scene format=3 uid="uid://b3w1tanvi5lfv"]
+[gd_scene load_steps=5 format=3 uid="uid://b3w1tanvi5lfv"]
 
 [ext_resource type="Script" uid="uid://d0qk2t7b80owk" path="res://Scripts/enemigo_owlet.gd" id="1_enemy"]
 
 [sub_resource type="CapsuleShape2D" id="Capsule_enemy"]
 radius = 9.0
+
+[sub_resource type="StyleBoxFlat" id="EnemyHealthBackground"]
+bg_color = Color(0.125, 0.149, 0.192, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="EnemyHealthFill"]
+bg_color = Color(0.902, 0.325, 0.325, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
 
 [node name="OwletMonster" type="CharacterBody2D" unique_id=1833160023]
 script = ExtResource("1_enemy")
@@ -16,3 +30,14 @@ position = Vector2(0, 2)
 shape = SubResource("Capsule_enemy")
 
 [node name="SfxHurt" type="AudioStreamPlayer" parent="." unique_id=2117159885]
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 36.0
+offset_bottom = -11.0
+scale = Vector2(0.2, 0.2)
+max_value = 150.0
+show_percentage = false
+theme_override_styles/background = SubResource("EnemyHealthBackground")
+theme_override_styles/fill = SubResource("EnemyHealthFill")

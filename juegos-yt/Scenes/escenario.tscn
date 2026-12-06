@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cv5ctckjlvjfu"]
+[gd_scene load_steps=13 format=3 uid="uid://cv5ctckjlvjfu"]
 
 [ext_resource type="Texture2D" uid="uid://dubjbha5jnjqd" path="res://Assets/Escenario/PNG/City1/Bright/Sky.png" id="1_ochmv"]
 [ext_resource type="Texture2D" uid="uid://b4snhnp64g8b5" path="res://Assets/Escenario/PNG/City1/Bright/buildings.png" id="2_ll1mw"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bbdgkgdnynyo1" path="res://Scenes/personaje.tscn" id="8_ll1mw"]
 [ext_resource type="PackedScene" path="res://Scenes/owlet_monster.tscn" id="9_owlet"]
 [ext_resource type="Script" uid="uid://jxrhhh7v02vo" path="res://Scripts/escenario.gd" id="10_scenario_script"]
+[ext_resource type="PackedScene" path="res://Scenes/PauseUI.tscn" id="11_pause_ui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1148, 67)
@@ -75,3 +76,5 @@ scale = Vector2(1.2946041, 1.2946041)
 zoom = Vector2(0.56, 0.56)
 
 [node name="SfxVictory" type="AudioStreamPlayer" parent="."]
+
+[node name="PauseUI" parent="." instance=ExtResource("11_pause_ui")]

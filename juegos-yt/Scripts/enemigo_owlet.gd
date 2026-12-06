@@ -7,6 +7,7 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
 @onready var sfx_hurt: AudioStreamPlayer = $SfxHurt
+@onready var _health_bar: ProgressBar = $HealthBar
 
 var health: int
 var target: CharacterBody2D
@@ -14,7 +15,6 @@ var _facing := 1.0
 var _attack_time := 0.0
 var _hurt_time := 0.0
 var _attack_area: Area2D
-var _health_bar: ProgressBar
 var _dead := false
 var _victory_reported := false
 
@@ -24,7 +24,6 @@ func _ready() -> void:
 	health = max_health
 	_build_frames()
 	_build_sensors()
-	_build_health_bar()
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("idle")
 
@@ -138,26 +137,6 @@ func _on_vision_body_exited(body: Node2D) -> void:
 func _on_attack_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and body.has_method("take_damage"):
 		body.take_damage(1)
-
-
-func _build_health_bar() -> void:
-	_health_bar = ProgressBar.new()
-	_health_bar.name = "HealthBar"
-	_health_bar.position = Vector2(-4, -16)
-	_health_bar.size = Vector2(40, 5)
-	_health_bar.scale = Vector2(0.2, 0.2)
-	_health_bar.max_value = max_health
-	_health_bar.value = health
-	_health_bar.show_percentage = false
-	var bar_background := StyleBoxFlat.new()
-	bar_background.bg_color = Color("202631")
-	bar_background.set_corner_radius_all(1)
-	_health_bar.add_theme_stylebox_override("background", bar_background)
-	var bar_fill := StyleBoxFlat.new()
-	bar_fill.bg_color = Color("e65353")
-	bar_fill.set_corner_radius_all(1)
-	_health_bar.add_theme_stylebox_override("fill", bar_fill)
-	add_child(_health_bar)
 
 
 func _play(animation: String) -> void:

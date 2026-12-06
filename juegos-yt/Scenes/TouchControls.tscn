@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://chtu68dcr70rm"]
+
+[ext_resource type="Script" uid="uid://c8mu8bnimaces" path="res://Scripts/touch_controls.gd" id="1_controls"]
+[ext_resource type="Texture2D" uid="uid://b1dsrks3oleb6" path="res://Assets/buttons/controles/buttonLeftArrow.png" id="2_ictgr"]
+[ext_resource type="Texture2D" uid="uid://cftnnttfrcqer" path="res://Assets/buttons/controles/buttonRightArrow.png" id="3_fob1a"]
+[ext_resource type="Texture2D" uid="uid://c5t41hb8ti8e4" path="res://Assets/buttons/controles/buttonPlain.png" id="4_h5pvk"]
+[ext_resource type="Texture2D" uid="uid://xgurh3qlekb5" path="res://Assets/buttons/controles/buttonUpArrow.png" id="5_8d8is"]
+[ext_resource type="Texture2D" uid="uid://bsisxfuur2qsx" path="res://Assets/buttons/controles/buttonButton.png" id="6_bqk4h"]
+[ext_resource type="Texture2D" uid="uid://1gfin2pn23ha" path="res://Assets/buttons/controles/buttonDownArrow.png" id="7_427i8"]
+
+[sub_resource type="RectangleShape2D" id="JumpTouchShape"]
+size = Vector2(52, 40)
+
+[sub_resource type="RectangleShape2D" id="LeftTouchShape"]
+size = Vector2(52, 40)
+
+[sub_resource type="RectangleShape2D" id="RightTouchShape"]
+size = Vector2(52, 40)
+
+[sub_resource type="RectangleShape2D" id="RunTouchShape"]
+size = Vector2(52, 40)
+
+[sub_resource type="RectangleShape2D" id="AttackTouchShape"]
+size = Vector2(52, 40)
+
+[sub_resource type="RectangleShape2D" id="ThrowTouchShape"]
+size = Vector2(52, 40)
+
+[sub_resource type="RectangleShape2D" id="SlideTouchShape"]
+size = Vector2(52, 40)
+
+[node name="TouchControls" type="CanvasLayer" unique_id=854390719]
+layer = 5
+script = ExtResource("1_controls")
+
+[node name="Buttons" type="Control" parent="." unique_id=1547318216]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftGroup" type="Control" parent="Buttons" unique_id=2112177459]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -162.0
+offset_right = 262.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Jump" type="TouchScreenButton" parent="Buttons/LeftGroup" unique_id=1439376468]
+modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(34, -7)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("5_8d8is")
+shape = SubResource("JumpTouchShape")
+passby_press = true
+visibility_mode = 1
+
+[node name="Left" type="TouchScreenButton" parent="Buttons/LeftGroup" unique_id=292900092]
+modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(-5, 72)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_ictgr")
+shape = SubResource("LeftTouchShape")
+passby_press = true
+visibility_mode = 1
+
+[node name="Right" type="TouchScreenButton" parent="Buttons/LeftGroup" unique_id=25533036]
+modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(73, 72)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("3_fob1a")
+shape = SubResource("RightTouchShape")
+passby_press = true
+visibility_mode = 1
+
+[node name="Run" type="TouchScreenButton" parent="Buttons/LeftGroup" unique_id=223323446]
+modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(151, 72)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("4_h5pvk")
+shape = SubResource("RunTouchShape")
+passby_press = true
+visibility_mode = 1
+
+[node name="ActionGroup" type="Control" parent="Buttons" unique_id=1936810436]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -154.0
+offset_top = -154.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Attack" type="TouchScreenButton" parent="Buttons/ActionGroup" unique_id=1920721781]
+modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(54, 66)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("6_bqk4h")
+shape = SubResource("AttackTouchShape")
+passby_press = true
+visibility_mode = 1
+
+[node name="Throw" type="TouchScreenButton" parent="Buttons/ActionGroup" unique_id=42358746]
+modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(-16, 66)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("4_h5pvk")
+shape = SubResource("ThrowTouchShape")
+passby_press = true
+visibility_mode = 1
+
+[node name="Slide" type="TouchScreenButton" parent="Buttons/ActionGroup" unique_id=996054172]
+modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(54, -4)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("7_427i8")
+shape = SubResource("SlideTouchShape")
+passby_press = true
+visibility_mode = 1

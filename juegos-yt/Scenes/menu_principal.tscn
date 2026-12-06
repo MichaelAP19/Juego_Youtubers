@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bhpaswi0p7ukq"]
 
-[ext_resource type="Script" path="res://Scripts/menu_principal.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://cm5o11ghh3f4p" path="res://Scripts/menu_principal.gd" id="1_menu"]
 
-[node name="MenuPrincipal" type="Control"]
+[node name="MenuPrincipal" type="Control" unique_id=1580294984]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="MainButtons" type="CenterContainer" parent="."]
+[node name="MainButtons" type="CenterContainer" parent="." unique_id=979697173]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,26 +19,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Buttons" type="VBoxContainer" parent="MainButtons"]
+[node name="Buttons" type="VBoxContainer" parent="MainButtons" unique_id=1521521864]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Iniciar" type="Button" parent="MainButtons/Buttons"]
+[node name="Iniciar" type="Button" parent="MainButtons/Buttons" unique_id=1206692183]
 custom_minimum_size = Vector2(240, 56)
 layout_mode = 2
 text = "Iniciar"
 
-[node name="Ajustes" type="Button" parent="MainButtons/Buttons"]
+[node name="Ajustes" type="Button" parent="MainButtons/Buttons" unique_id=1036081734]
 custom_minimum_size = Vector2(240, 56)
 layout_mode = 2
 text = "Ajustes"
 
-[node name="Salir" type="Button" parent="MainButtons/Buttons"]
+[node name="Salir" type="Button" parent="MainButtons/Buttons" unique_id=1622703514]
 custom_minimum_size = Vector2(240, 56)
 layout_mode = 2
 text = "Salir"
 
-[node name="SettingsPanel" type="PanelContainer" parent="."]
+[node name="SettingsPanel" type="PanelContainer" parent="." unique_id=1309250596]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -53,32 +53,31 @@ offset_bottom = 130.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SettingsContent" type="VBoxContainer" parent="SettingsPanel"]
+[node name="SettingsContent" type="VBoxContainer" parent="SettingsPanel" unique_id=307115467]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="SettingsPanel/SettingsContent"]
+[node name="Title" type="Label" parent="SettingsPanel/SettingsContent" unique_id=120830014]
 layout_mode = 2
 text = "Ajustes"
 horizontal_alignment = 1
 
-[node name="VolumeLabel" type="Label" parent="SettingsPanel/SettingsContent"]
+[node name="VolumeLabel" type="Label" parent="SettingsPanel/SettingsContent" unique_id=821221104]
 layout_mode = 2
 text = "Volumen"
 
-[node name="VolumeSlider" type="HSlider" parent="SettingsPanel/SettingsContent"]
+[node name="VolumeSlider" type="HSlider" parent="SettingsPanel/SettingsContent" unique_id=1253559606]
 custom_minimum_size = Vector2(320, 32)
 layout_mode = 2
-min_value = 0.0
 max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="Volver" type="Button" parent="SettingsPanel/SettingsContent"]
+[node name="Volver" type="Button" parent="SettingsPanel/SettingsContent" unique_id=1365629475]
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
-text = "Volver"
 size_flags_horizontal = 4
+text = "Volver"
 
 [connection signal="pressed" from="MainButtons/Buttons/Iniciar" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="MainButtons/Buttons/Ajustes" to="." method="_on_settings_pressed"]

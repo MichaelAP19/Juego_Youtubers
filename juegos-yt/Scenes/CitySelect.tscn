@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://Scripts/city_select.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Escenario/PNG/City1/Bright/City1.png" id="2_city1"]
+[ext_resource type="Texture2D" path="res://Assets/Escenario/PNG/City2/Bright/City2.png" id="3_city2"]
+[ext_resource type="Texture2D" path="res://Assets/Escenario/PNG/City3/Bright/City3.png" id="4_city3"]
+[ext_resource type="Texture2D" path="res://Assets/Escenario/PNG/City4/Bright/City4.png" id="5_city4"]
 
 [node name="CitySelect" type="Control"]
 layout_mode = 3
@@ -10,3 +14,109 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.11, 0.17, 1)
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -170.0
+offset_right = 190.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+text = "Selecciona una ciudad"
+horizontal_alignment = 1
+
+[node name="Cities" type="GridContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="City1" type="VBoxContainer" parent="Content/Cities"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Preview" type="TextureRect" parent="Content/Cities/City1"]
+custom_minimum_size = Vector2(160, 74)
+layout_mode = 2
+texture = ExtResource("2_city1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ChooseButton" type="Button" parent="Content/Cities/City1"]
+custom_minimum_size = Vector2(160, 36)
+layout_mode = 2
+text = "Ciudad 1"
+
+[node name="City2" type="VBoxContainer" parent="Content/Cities"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Preview" type="TextureRect" parent="Content/Cities/City2"]
+custom_minimum_size = Vector2(160, 74)
+layout_mode = 2
+texture = ExtResource("3_city2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ChooseButton" type="Button" parent="Content/Cities/City2"]
+custom_minimum_size = Vector2(160, 36)
+layout_mode = 2
+text = "Ciudad 2"
+
+[node name="City3" type="VBoxContainer" parent="Content/Cities"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Preview" type="TextureRect" parent="Content/Cities/City3"]
+custom_minimum_size = Vector2(160, 74)
+layout_mode = 2
+texture = ExtResource("4_city3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ChooseButton" type="Button" parent="Content/Cities/City3"]
+custom_minimum_size = Vector2(160, 36)
+layout_mode = 2
+text = "Ciudad 3"
+
+[node name="City4" type="VBoxContainer" parent="Content/Cities"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Preview" type="TextureRect" parent="Content/Cities/City4"]
+custom_minimum_size = Vector2(160, 74)
+layout_mode = 2
+texture = ExtResource("5_city4")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ChooseButton" type="Button" parent="Content/Cities/City4"]
+custom_minimum_size = Vector2(160, 36)
+layout_mode = 2
+text = "Ciudad 4"
+
+[node name="BackButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Volver a personajes"
