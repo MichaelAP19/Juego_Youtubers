@@ -1,21 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b3w1tanvi5lfv"]
 
-[ext_resource type="Script" path="res://Scripts/enemigo_owlet.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://d0qk2t7b80owk" path="res://Scripts/enemigo_owlet.gd" id="1_enemy"]
 
 [sub_resource type="CapsuleShape2D" id="Capsule_enemy"]
 radius = 9.0
-height = 30.0
 
-[node name="OwletMonster" type="CharacterBody2D"]
-collision_layer = 1
-collision_mask = 1
+[node name="OwletMonster" type="CharacterBody2D" unique_id=1833160023]
 script = ExtResource("1_enemy")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2111810056]
 texture_filter = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1396972476]
 position = Vector2(0, 2)
 shape = SubResource("Capsule_enemy")
 
-[node name="SfxHurt" type="AudioStreamPlayer" parent="."]
+[node name="SfxHurt" type="AudioStreamPlayer" parent="." unique_id=2117159885]
