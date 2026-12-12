@@ -1,22 +1,51 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://Scripts/pause_ui.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Dummy-Rect/Default.png" id="2_rect"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Dummy-Rect/Hover.png" id="3_rect_hover"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Buttons-Square/Pause/Default.png" id="4_pause"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Buttons-Square/Pause/Hover.png" id="5_pause_hover"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Buttons-Square/Repeat/Default.png" id="6_repeat"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Buttons-Square/Repeat/Hover.png" id="7_repeat_hover"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Buttons-Square/SoundOn/Default.png" id="8_sound"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Buttons-Square/SoundOn/Hover.png" id="9_sound_hover"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Buttons-Rect/OKText/Default.png" id="10_ok"]
+[ext_resource type="Texture2D" path="res://Assets/Interfaz/buttoms/png/Buttons-Rect/OKText/Hover.png" id="11_ok_hover"]
+
+[sub_resource type="StyleBoxFlat" id="PausePanelStyle"]
+bg_color = Color(0.025, 0.045, 0.09, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.46, 0.58, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
 
 [node name="PauseUI" type="CanvasLayer"]
 layer = 10
 process_mode = 3
 script = ExtResource("1_script")
 
-[node name="PauseButton" type="Button" parent="."]
+[node name="PauseButton" type="TextureButton" parent="."]
 anchors_preset = 2
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -112.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = 52.0
-grow_horizontal = 0
-text = "|| Pausa"
+offset_left = -56.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 56.0
+texture_normal = ExtResource("4_pause")
+texture_hover = ExtResource("5_pause_hover")
+texture_pressed = ExtResource("5_pause_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="Dim" type="ColorRect" parent="."]
 visible = false
@@ -26,7 +55,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
-color = Color(0, 0, 0, 0.68)
+color = Color(0.015, 0.025, 0.06, 0.78)
 
 [node name="PauseMenu" type="Control" parent="."]
 visible = false
@@ -44,36 +73,116 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -160.0
-offset_top = -130.0
+offset_top = -145.0
 offset_right = 160.0
-offset_bottom = 130.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_bottom = 145.0
+theme_override_styles/panel = SubResource("PausePanelStyle")
 
-[node name="Content" type="VBoxContainer" parent="PauseMenu/PausePanel"]
+[node name="Interior" type="MarginContainer" parent="PauseMenu/PausePanel"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
 
-[node name="Title" type="Label" parent="PauseMenu/PausePanel/Content"]
+[node name="Content" type="VBoxContainer" parent="PauseMenu/PausePanel/Interior"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Pausa"
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="PauseMenu/PausePanel/Interior/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "PAUSA"
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="PauseMenu/PausePanel/Content"]
-custom_minimum_size = Vector2(280, 44)
+[node name="QuickActions" type="HBoxContainer" parent="PauseMenu/PausePanel/Interior/Content"]
 layout_mode = 2
-text = "Regresar"
+alignment = 1
+theme_override_constants/separation = 20
 
-[node name="SettingsButton" type="Button" parent="PauseMenu/PausePanel/Content"]
-custom_minimum_size = Vector2(280, 44)
+[node name="RestartButton" type="TextureButton" parent="PauseMenu/PausePanel/Interior/Content/QuickActions"]
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
-text = "Ajustes"
+texture_normal = ExtResource("6_repeat")
+texture_hover = ExtResource("7_repeat_hover")
+texture_pressed = ExtResource("7_repeat_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="ExitButton" type="Button" parent="PauseMenu/PausePanel/Content"]
-custom_minimum_size = Vector2(280, 44)
+[node name="SoundButton" type="TextureButton" parent="PauseMenu/PausePanel/Interior/Content/QuickActions"]
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
-text = "Salir"
+texture_normal = ExtResource("8_sound")
+texture_hover = ExtResource("9_sound_hover")
+texture_pressed = ExtResource("9_sound_hover")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ResumeButton" type="TextureButton" parent="PauseMenu/PausePanel/Interior/Content"]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+texture_normal = ExtResource("2_rect")
+texture_hover = ExtResource("3_rect_hover")
+texture_pressed = ExtResource("3_rect_hover")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="PauseMenu/PausePanel/Interior/Content/ResumeButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.07, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "REGRESAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsButton" type="TextureButton" parent="PauseMenu/PausePanel/Interior/Content"]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+texture_normal = ExtResource("2_rect")
+texture_hover = ExtResource("3_rect_hover")
+texture_pressed = ExtResource("3_rect_hover")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="PauseMenu/PausePanel/Interior/Content/SettingsButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.07, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "AJUSTES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="TextureButton" parent="PauseMenu/PausePanel/Interior/Content"]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+texture_normal = ExtResource("2_rect")
+texture_hover = ExtResource("3_rect_hover")
+texture_pressed = ExtResource("3_rect_hover")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="PauseMenu/PausePanel/Interior/Content/ExitButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.07, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "SALIR"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SettingsPanel" type="PanelContainer" parent="PauseMenu"]
 visible = false
@@ -82,12 +191,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -140.0
-offset_right = 170.0
-offset_bottom = 140.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -150.0
+offset_top = -120.0
+offset_right = 150.0
+offset_bottom = 120.0
 
 [node name="Content" type="VBoxContainer" parent="PauseMenu/SettingsPanel"]
 layout_mode = 2
@@ -95,7 +202,7 @@ theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="PauseMenu/SettingsPanel/Content"]
 layout_mode = 2
-text = "Ajustes"
+text = "AJUSTES"
 horizontal_alignment = 1
 
 [node name="VolumeLabel" type="Label" parent="PauseMenu/SettingsPanel/Content"]
@@ -103,7 +210,7 @@ layout_mode = 2
 text = "Volumen Master"
 
 [node name="VolumeSlider" type="HSlider" parent="PauseMenu/SettingsPanel/Content"]
-custom_minimum_size = Vector2(260, 28)
+custom_minimum_size = Vector2(220, 24)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
@@ -112,10 +219,14 @@ step = 0.05
 layout_mode = 2
 text = "Pantalla completa"
 
-[node name="BackButton" type="Button" parent="PauseMenu/SettingsPanel/Content"]
-custom_minimum_size = Vector2(280, 44)
+[node name="BackButton" type="TextureButton" parent="PauseMenu/SettingsPanel/Content"]
+custom_minimum_size = Vector2(200, 36)
 layout_mode = 2
-text = "Volver a Pausa"
+texture_normal = ExtResource("10_ok")
+texture_hover = ExtResource("11_ok_hover")
+texture_pressed = ExtResource("11_ok_hover")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="VictoryPanel" type="PanelContainer" parent="PauseMenu"]
 visible = false
@@ -124,34 +235,71 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -190.0
-offset_top = -125.0
-offset_right = 190.0
-offset_bottom = 125.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -165.0
+offset_top = -112.0
+offset_right = 165.0
+offset_bottom = 112.0
 
 [node name="Content" type="VBoxContainer" parent="PauseMenu/VictoryPanel"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="PauseMenu/VictoryPanel/Content"]
 layout_mode = 2
-text = "¡VICTORIA! Enemigo derrotado"
-autowrap_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "¡VICTORIA!"
 horizontal_alignment = 1
 
-[node name="ReplayButton" type="Button" parent="PauseMenu/VictoryPanel/Content"]
-custom_minimum_size = Vector2(320, 42)
+[node name="ReplayButton" type="TextureButton" parent="PauseMenu/VictoryPanel/Content"]
+custom_minimum_size = Vector2(250, 36)
 layout_mode = 2
-text = "Volver a jugar"
+texture_normal = ExtResource("2_rect")
+texture_hover = ExtResource("3_rect_hover")
+texture_pressed = ExtResource("3_rect_hover")
+ignore_texture_size = true
+stretch_mode = 5
+[node name="Label" type="Label" parent="PauseMenu/VictoryPanel/Content/ReplayButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+text = "REINICIAR"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ChooseButton" type="Button" parent="PauseMenu/VictoryPanel/Content"]
-custom_minimum_size = Vector2(320, 42)
+[node name="ChooseButton" type="TextureButton" parent="PauseMenu/VictoryPanel/Content"]
+custom_minimum_size = Vector2(250, 36)
 layout_mode = 2
-text = "Elegir otro mapa / personaje"
+texture_normal = ExtResource("2_rect")
+texture_hover = ExtResource("3_rect_hover")
+texture_pressed = ExtResource("3_rect_hover")
+ignore_texture_size = true
+stretch_mode = 5
+[node name="Label" type="Label" parent="PauseMenu/VictoryPanel/Content/ChooseButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+text = "ELEGIR PERSONAJE / MAPA"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="MenuButton" type="Button" parent="PauseMenu/VictoryPanel/Content"]
-custom_minimum_size = Vector2(320, 42)
+[node name="MenuButton" type="TextureButton" parent="PauseMenu/VictoryPanel/Content"]
+custom_minimum_size = Vector2(250, 36)
 layout_mode = 2
-text = "Menú Principal"
+texture_normal = ExtResource("2_rect")
+texture_hover = ExtResource("3_rect_hover")
+texture_pressed = ExtResource("3_rect_hover")
+ignore_texture_size = true
+stretch_mode = 5
+[node name="Label" type="Label" parent="PauseMenu/VictoryPanel/Content/MenuButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+text = "MENÚ PRINCIPAL"
+horizontal_alignment = 1
+vertical_alignment = 1

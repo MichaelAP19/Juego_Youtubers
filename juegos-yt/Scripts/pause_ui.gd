@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-@onready var _pause_button: Button = $PauseButton
+@onready var _pause_button: TextureButton = $PauseButton
 @onready var _dim: ColorRect = $Dim
 @onready var _menu: Control = $PauseMenu
 @onready var _pause_panel: PanelContainer = $PauseMenu/PausePanel
@@ -8,16 +8,22 @@ extends CanvasLayer
 @onready var _victory_panel: PanelContainer = $PauseMenu/VictoryPanel
 @onready var _volume: HSlider = $PauseMenu/SettingsPanel/Content/VolumeSlider
 @onready var _fullscreen: CheckButton = $PauseMenu/SettingsPanel/Content/FullscreenToggle
+@onready var _sound_button: TextureButton = $PauseMenu/PausePanel/Interior/Content/QuickActions/SoundButton
 @onready var _victory_audio: AudioStreamPlayer = get_parent().get_node_or_null("SfxVictory") as AudioStreamPlayer
+
+const SOUND_ON := preload("res://Assets/Interfaz/buttoms/png/Buttons-Square/SoundOn/Default.png")
+const SOUND_OFF := preload("res://Assets/Interfaz/buttoms/png/Buttons-Square/SoundOff/Default.png")
 
 var _victory_shown := false
 
 
 func _ready() -> void:
 	_pause_button.pressed.connect(toggle_pause)
-	$PauseMenu/PausePanel/Content/ResumeButton.pressed.connect(_resume_game)
-	$PauseMenu/PausePanel/Content/SettingsButton.pressed.connect(_open_settings)
-	$PauseMenu/PausePanel/Content/ExitButton.pressed.connect(_exit_to_menu)
+	$PauseMenu/PausePanel/Interior/Content/ResumeButton.pressed.connect(_resume_game)
+	$PauseMenu/PausePanel/Interior/Content/QuickActions/RestartButton.pressed.connect(_replay_level)
+	$PauseMenu/PausePanel/Interior/Content/QuickActions/SoundButton.pressed.connect(_toggle_mute)
+	$PauseMenu/PausePanel/Interior/Content/SettingsButton.pressed.connect(_open_settings)
+	$PauseMenu/PausePanel/Interior/Content/ExitButton.pressed.connect(_exit_to_menu)
 	$PauseMenu/SettingsPanel/Content/BackButton.pressed.connect(_close_settings)
 	$PauseMenu/VictoryPanel/Content/ReplayButton.pressed.connect(_replay_level)
 	$PauseMenu/VictoryPanel/Content/ChooseButton.pressed.connect(_choose_again)
@@ -74,6 +80,14 @@ func _set_master_volume(value: float) -> void:
 		AudioServer.set_bus_mute(master_bus, value <= 0.0)
 		if value > 0.0:
 			AudioServer.set_bus_volume_db(master_bus, linear_to_db(value))
+
+
+func _toggle_mute() -> void:
+	var master_bus := AudioServer.get_bus_index("Master")
+	if master_bus >= 0:
+		var muted := not AudioServer.is_bus_mute(master_bus)
+		AudioServer.set_bus_mute(master_bus, muted)
+		_sound_button.texture_normal = SOUND_OFF if muted else SOUND_ON
 
 
 func _set_fullscreen(enabled: bool) -> void:

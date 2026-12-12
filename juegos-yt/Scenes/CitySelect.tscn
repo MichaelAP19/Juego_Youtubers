@@ -32,13 +32,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -190.0
-offset_top = -170.0
-offset_right = 190.0
-offset_bottom = 170.0
+offset_left = -175.0
+offset_top = -158.0
+offset_right = 175.0
+offset_bottom = 158.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Content"]
 layout_mode = 2
@@ -47,8 +47,8 @@ horizontal_alignment = 1
 
 [node name="Cities" type="GridContainer" parent="Content"]
 layout_mode = 2
-theme_override_constants/h_separation = 18
-theme_override_constants/v_separation = 12
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 8
 columns = 2
 
 [node name="City1" type="VBoxContainer" parent="Content/Cities"]
@@ -56,14 +56,14 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="Preview" type="TextureRect" parent="Content/Cities/City1"]
-custom_minimum_size = Vector2(160, 74)
+custom_minimum_size = Vector2(150, 66)
 layout_mode = 2
 texture = ExtResource("2_city1")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="ChooseButton" type="Button" parent="Content/Cities/City1"]
-custom_minimum_size = Vector2(160, 36)
+custom_minimum_size = Vector2(150, 34)
 layout_mode = 2
 text = "Ciudad 1"
 
@@ -72,14 +72,14 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="Preview" type="TextureRect" parent="Content/Cities/City2"]
-custom_minimum_size = Vector2(160, 74)
+custom_minimum_size = Vector2(150, 66)
 layout_mode = 2
 texture = ExtResource("3_city2")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="ChooseButton" type="Button" parent="Content/Cities/City2"]
-custom_minimum_size = Vector2(160, 36)
+custom_minimum_size = Vector2(150, 34)
 layout_mode = 2
 text = "Ciudad 2"
 
@@ -88,14 +88,14 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="Preview" type="TextureRect" parent="Content/Cities/City3"]
-custom_minimum_size = Vector2(160, 74)
+custom_minimum_size = Vector2(150, 66)
 layout_mode = 2
 texture = ExtResource("4_city3")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="ChooseButton" type="Button" parent="Content/Cities/City3"]
-custom_minimum_size = Vector2(160, 36)
+custom_minimum_size = Vector2(150, 34)
 layout_mode = 2
 text = "Ciudad 3"
 
@@ -104,19 +104,19 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="Preview" type="TextureRect" parent="Content/Cities/City4"]
-custom_minimum_size = Vector2(160, 74)
+custom_minimum_size = Vector2(150, 66)
 layout_mode = 2
 texture = ExtResource("5_city4")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="ChooseButton" type="Button" parent="Content/Cities/City4"]
-custom_minimum_size = Vector2(160, 36)
+custom_minimum_size = Vector2(150, 34)
 layout_mode = 2
 text = "Ciudad 4"
 
 [node name="BackButton" type="Button" parent="Content"]
-custom_minimum_size = Vector2(200, 38)
+custom_minimum_size = Vector2(170, 34)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Volver a personajes"
